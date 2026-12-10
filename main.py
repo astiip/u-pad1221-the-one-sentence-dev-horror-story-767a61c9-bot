@@ -20,6 +20,8 @@ def main() -> None:
         raise SystemExit("entry must be one non-blank line")
     if ENTRY.count(".") != 1 or not ENTRY.endswith("."):
         raise SystemExit("entry must be exactly one sentence")
+    if any(p in ENTRY[:-1] for p in ("!", "?")):
+        raise SystemExit("entry must be exactly one sentence")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
